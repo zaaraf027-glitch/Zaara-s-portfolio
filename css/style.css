@@ -343,27 +343,39 @@ button svg, a svg {
   align-items: flex-start;
 }
 
-/* Outlined Pill */
-.role-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.85rem;
+/* Section Kicker / Eyebrow (Clean, simple, modern typography) */
+.section-kicker {
+  display: inline-block;
   font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--text-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-full);
-  background-color: var(--bg-surface);
-  margin-bottom: 1.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lavender-accent);
+  margin-bottom: 0.75rem;
+}
+
+.section-header-centered .section-kicker {
+  display: block;
+  text-align: center;
+}
+
+/* Fallback / Deprecated Pill styles mapped to clean modern look */
+.role-pill,
+.about-pill {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lavender-accent);
+  margin-bottom: 0.75rem;
+  background: none;
+  border: none;
+  padding: 0;
 }
 
 .role-pill-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--lavender-accent);
+  display: none;
 }
 
 /* Main Headline */
@@ -1253,28 +1265,7 @@ button svg, a svg {
   background-color: var(--bg-main);
 }
 
-/* Lavender Badge Pill */
-.about-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.28rem 0.85rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: #5E537E;
-  background-color: #F0EDF8;
-  border: 1px solid #DDD8EE;
-  border-radius: var(--radius-full);
-  margin-bottom: 1.15rem;
-  user-select: none;
-}
 
-[data-theme="dark"] .about-pill {
-  background-color: #2A2538;
-  border-color: #3E3754;
-  color: #C5B6E6;
-}
 
 /* Two-Column Intro Grid */
 .about-intro-grid {
