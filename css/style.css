@@ -729,20 +729,24 @@ button svg, a svg {
   display: flex;
   flex-direction: column;
   height: 100%;
-  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-smooth);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
 }
 
 .project-card:hover {
-  transform: translateY(-4px);
-  border-color: #D3D0CB;
-  box-shadow: var(--shadow-hover);
+  transform: translateY(-6px);
+  border-color: var(--lavender-accent);
+  box-shadow: 0 16px 36px -6px rgba(36, 36, 36, 0.1), 0 0 0 1px rgba(110, 91, 139, 0.15);
 }
 
 [data-theme="dark"] .project-card:hover {
-  border-color: #3F3F4A;
+  border-color: var(--lavender-accent);
+  box-shadow: 0 18px 40px -6px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(197, 182, 230, 0.25);
 }
 
-/* Card Preview Image */
+/* Card Preview Image with Subtle Gradient Overlay */
 .card-media-wrapper {
   position: relative;
   width: 100%;
@@ -752,15 +756,29 @@ button svg, a svg {
   overflow: hidden;
 }
 
+.card-media-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 70%, rgba(36, 36, 36, 0.08) 100%);
+  pointer-events: none;
+  opacity: 0.7;
+  transition: opacity 0.35s ease;
+}
+
+.project-card:hover .card-media-wrapper::after {
+  opacity: 0.2;
+}
+
 .card-media {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-card:hover .card-media {
-  transform: scale(1.025);
+  transform: scale(1.045);
 }
 
 /* Card Content Body */
@@ -910,13 +928,14 @@ button svg, a svg {
 }
 
 .skill-category-card:hover {
-  transform: translateY(-4px);
-  border-color: #D3D0CB;
+  transform: translateY(-5px);
+  border-color: var(--lavender-accent);
   box-shadow: var(--shadow-hover);
 }
 
 [data-theme="dark"] .skill-category-card:hover {
-  border-color: #3F3F4A;
+  border-color: var(--lavender-accent);
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(197, 182, 230, 0.2);
 }
 
 .skill-cat-header {
@@ -1639,5 +1658,40 @@ button svg, a svg {
   .about-tech-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 0.85rem;
+  }
+}
+
+/* ── 8. SCROLL-REVEAL MICRO-ANIMATIONS ── */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays for grids */
+.reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+
+/* Accessible reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

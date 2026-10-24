@@ -179,4 +179,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+
+  /* ── 7. SCROLL-REVEAL INTERSECTION OBSERVER ── */
+  const revealTargets = document.querySelectorAll(
+    '.project-card, .skill-category-card, .about-block-item, .tech-icon-card, .connect-card, .section-header-row, .section-header-centered, .about-intro-grid'
+  );
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    revealTargets.forEach(el => {
+      el.classList.add('reveal-on-scroll');
+
+      // Stagger child cards in grids
+      const parent = el.parentElement;
+      if (parent && (parent.classList.contains('projects-grid') || parent.classList.contains('skills-grid') || parent.classList.contains('about-blocks-row') || parent.classList.contains('about-tech-grid'))) {
+        const index = Array.from(parent.children).indexOf(el);
+        if (index % 3 === 1) el.classList.add('reveal-delay-1');
+        else if (index % 3 === 2) el.classList.add('reveal-delay-2');
+        else if (index % 3 === 0 && index !== 0) el.classList.add('reveal-delay-3');
+      }
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        root: null,
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+      }
+    );
+
+    revealTargets.forEach(el => revealObserver.observe(el));
+  }
+
 });
