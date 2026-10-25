@@ -56,8 +56,8 @@ document.addEventListener('DOMContentLoaded', () => {
       toggleMenu();
     });
 
-    // Close when clicking any nav link
-    navMenu.querySelectorAll('.nav-link').forEach(link => {
+    // Close when clicking any nav link or resume button
+    navMenu.querySelectorAll('.nav-link, .nav-resume-btn').forEach(link => {
       link.addEventListener('click', () => {
         toggleMenu(false);
       });
