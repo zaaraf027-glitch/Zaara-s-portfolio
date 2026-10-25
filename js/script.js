@@ -159,23 +159,91 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 
-  /* ── 6. CONTACT FORM SUBMISSION ── */
+  /* ── 6. CONTACT FORM SUBMISSION (WEB3FORMS / FORMSPREE) ── */
   const contactForm = document.getElementById('contactForm');
   const contactSubmitBtn = document.getElementById('contactSubmitBtn');
+  const formStatus = document.getElementById('formStatus');
 
   if (contactForm && contactSubmitBtn) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const originalHTML = contactSubmitBtn.innerHTML;
-      contactSubmitBtn.disabled = true;
-      contactSubmitBtn.innerHTML = '✓ Message Sent!';
-      showToast('Thank you! Your message has been sent.');
 
-      setTimeout(() => {
+      const accessKeyInput = contactForm.querySelector('input[name="access_key"]');
+      const accessKey = accessKeyInput ? accessKeyInput.value.trim() : '';
+      const originalHTML = contactSubmitBtn.innerHTML;
+
+      // Loading state
+      contactSubmitBtn.disabled = true;
+      contactSubmitBtn.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation: spin 0.9s linear infinite; display: inline-block; vertical-align: middle; margin-right: 6px;">
+          <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
+          <path d="M12 2a10 10 0 0 1 10 10"></path>
+        </svg>
+        Sending...
+      `;
+
+      if (formStatus) {
+        formStatus.textContent = '';
+        formStatus.className = 'form-status-msg';
+      }
+
+      // If access key is still the default placeholder, prompt with helpful guidance
+      if (!accessKey || accessKey === 'YOUR_ACCESS_KEY_HERE') {
+        setTimeout(() => {
+          contactSubmitBtn.innerHTML = originalHTML;
+          contactSubmitBtn.disabled = false;
+          if (formStatus) {
+            formStatus.innerHTML = '<strong>Action Required:</strong> Please replace <code>YOUR_ACCESS_KEY_HERE</code> in <code>contact.html</code> with your free key from <a href="https://web3forms.com" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; font-weight: 600;">web3forms.com</a> to receive emails.';
+            formStatus.classList.add('error');
+          }
+          showToast('Configure your Web3Forms access key in contact.html');
+        }, 600);
+        return;
+      }
+
+      try {
+        const formData = new FormData(contactForm);
+        const actionUrl = contactForm.getAttribute('action') || 'https://api.web3forms.com/submit';
+
+        const response = await fetch(actionUrl, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        const result = await response.json();
+
+        if (response.ok && (result.success || result.ok)) {
+          contactSubmitBtn.innerHTML = '✓ Message Sent!';
+          showToast('Thank you! Your message has been sent successfully.');
+          contactForm.reset();
+
+          if (formStatus) {
+            formStatus.textContent = 'Thank you! Your message has been sent. I will get back to you shortly.';
+            formStatus.classList.add('success');
+          }
+
+          setTimeout(() => {
+            contactSubmitBtn.innerHTML = originalHTML;
+            contactSubmitBtn.disabled = false;
+          }, 3500);
+        } else {
+          throw new Error(result.message || 'Unable to deliver message right now. Please try again.');
+        }
+      } catch (err) {
+        console.error('Contact form submission error:', err);
         contactSubmitBtn.innerHTML = originalHTML;
         contactSubmitBtn.disabled = false;
-        contactForm.reset();
-      }, 2500);
+
+        const errorMsg = err.message || 'Something went wrong. Please check your connection or email directly.';
+        if (formStatus) {
+          formStatus.textContent = errorMsg;
+          formStatus.classList.add('error');
+        }
+        showToast(errorMsg);
+      }
     });
   }
 

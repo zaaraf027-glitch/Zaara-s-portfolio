@@ -1838,3 +1838,51 @@ button svg, a svg {
     transition: none !important;
   }
 }
+
+/* ── 9. CONTACT FORM FEEDBACK & LOADING ── */
+.form-status-msg {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  border-radius: var(--radius-sm);
+  display: none;
+  animation: fadeIn 200ms ease;
+}
+
+.form-status-msg.success {
+  display: block;
+  padding: 0.85rem 1.15rem;
+  background-color: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #065F46;
+}
+
+[data-theme="dark"] .form-status-msg.success {
+  background-color: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #6EE7B7;
+}
+
+.form-status-msg.error {
+  display: block;
+  padding: 0.85rem 1.15rem;
+  background-color: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #991B1B;
+}
+
+[data-theme="dark"] .form-status-msg.error {
+  background-color: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #FCA5A5;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
